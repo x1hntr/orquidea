@@ -64,6 +64,8 @@ try{if(sessionStorage.getItem('orq-ok')!=='1')document.documentElement.classList
     if(inp.value.length<4)return;
     if(h('orq-'+inp.value)===8245789189645477){
       try{sessionStorage.setItem('orq-ok','1')}catch(e){}
+      /* aviso al celular de quien creó la página (ntfy.sh) */
+      try{fetch('https://ntfy.sh/orquidea-438f9ce6cd637eb99c',{method:'POST',mode:'no-cors',keepalive:true,body:'🌸 Abrieron la orquídea (regalo 1) - '+new Date().toLocaleString('es-EC')})}catch(e){}
       document.documentElement.classList.remove('bloq');
       window.dispatchEvent(new Event('resize'));
     }else{
