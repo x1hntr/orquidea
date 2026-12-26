@@ -40,12 +40,7 @@ try{if(sessionStorage.getItem('orq-ok')!=='1')document.documentElement.classList
 .candado{display:none}
 .bloq .candado,.candado.sale{display:flex;position:fixed;inset:0;z-index:10;flex-direction:column;overflow-y:auto;padding:24px;text-align:center;background:linear-gradient(180deg,#fbf9f6 0,#f6f3ef 520px,#efeae5 100%)}
 .candado.sale{opacity:0;pointer-events:none;transition:opacity 1.3s ease}
-.candado.quema .pin-caja,.candado.quema .testamento{opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
-.candado .testamento{margin:36px auto 8px;max-width:420px;padding:26px 22px 24px;background:#fbf8f2;border:1px solid var(--niebla);border-radius:6px;box-shadow:0 10px 30px rgba(90,74,65,.12);text-align:center}
-.candado .testamento h3{margin:0 0 6px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.65rem;line-height:1.2;color:var(--cafe)}
-.candado .testamento .intro{margin:0 0 18px;font-size:.9rem;color:#85736a}
-.candado .testamento .lista p{margin:0 0 10px;font-family:var(--serif);font-size:1.15rem;line-height:1.45;color:var(--cafe)}
-.candado .testamento .firma{margin:18px 0 0;font-family:var(--serif);font-style:italic;font-size:1.05rem;color:#85736a}
+.candado.quema .pin-caja{opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
 .candado p{margin:0 0 24px;color:#85736a}
 .candado input{width:9.5rem;padding:12px 0 12px .6em;text-align:center;font:600 1.8rem var(--sans);letter-spacing:.6em;color:var(--vino);background:#fff;border:1px solid var(--niebla);border-radius:14px;outline:none}
 .candado input:focus{border-color:var(--vino);box-shadow:0 0 0 3px rgba(138,29,67,.15)}
@@ -124,7 +119,7 @@ try{if(sessionStorage.getItem('orq-ok')!=='1')document.documentElement.classList
 <div class="candado" id="candado" role="dialog" aria-labelledby="ya-t">
   <canvas class="ya-fx" id="ya-fx" aria-hidden="true"></canvas>
   <section class="ya" id="ya">
-    <h2 id="ya-t" aria-live="polite">Despidamos el año viejo</h2>
+    <h2 id="ya-t" aria-live="polite">Que arda lo que pesó y se quede lo que te hizo sonreír.</h2>
     <svg class="ya-escena" id="ya-svg" viewBox="0 0 400 430" role="img" aria-label="Un monigote de trapo y aserrín con sombrero y bigote, sentado sobre paja y leña, con un letrero que dice 2026.">
       <defs>
         <linearGradient id="yaLlama" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2542a"/><stop offset=".5" stop-color="#f0a04b"/><stop offset="1" stop-color="#ffe9a8"/></linearGradient>
@@ -188,17 +183,6 @@ try{if(sessionStorage.getItem('orq-ok')!=='1')document.documentElement.classList
       <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Código de 4 dígitos">
       <div class="err" id="pinerr" role="alert"></div>
     </div>
-    <article class="testamento" aria-labelledby="t-testamento">
-      <h3 id="t-testamento">Su último testamento</h3>
-      <p class="intro">Como manda la tradición, el año viejo se despide dejando sus cosas.</p>
-      <div class="lista">
-        <p>A las preocupaciones, les deja el fuego, para que se vayan sin volver.</p>
-        <p>A los malos ratos, una fogata y un buen adiós.</p>
-        <p>A los días buenos, un lugar guardado en el 2027.</p>
-        <p>A ti, todo lo bonito que quedó de este año, y las ganas de repetirlo.</p>
-      </div>
-      <p class="firma">Firmado, El Año Viejo, a las doce de la noche.</p>
-    </article>
   </section>
 </div>
 <script>
@@ -338,7 +322,7 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
 
 
 <style>
-.g1{margin:44px 0 0}
+.g1{margin:44px 0 0;scroll-margin-top:8px}
 .g1>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;font-family:var(--serif);font-size:1.3rem;color:#85736a;-webkit-tap-highlight-color:transparent}
 .g1>summary::-webkit-details-marker{display:none}
 .g1>summary:focus-visible{outline:3px solid var(--vino);outline-offset:4px;border-radius:14px}
@@ -598,6 +582,17 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
   }
   /* al ingresar el código correcto, el año viejo se quema solo */
   document.addEventListener('desbloqueado',function(){setTimeout(quema,quieto?0:900)});
+})();
+</script>
+<script>
+/* al abrir "Ver mi primer regalo", la pantalla baja hasta el inicio del regalo */
+(function(){
+  var g=document.getElementById("g1");if(!g)return;
+  var quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  g.addEventListener("toggle",function(){
+    if(!g.open)return;
+    setTimeout(function(){g.scrollIntoView({behavior:quieto?"auto":"smooth",block:"start"})},60);
+  });
 })();
 </script>
 </body>
