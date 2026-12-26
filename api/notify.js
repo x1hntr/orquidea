@@ -1,7 +1,7 @@
 // Avisa al celular (ntfy.sh) cuando alguien desbloquea la página con el código correcto.
 // Se hace desde el servidor porque ntfy.sh bloquea peticiones directas desde navegadores.
 const TOPIC = 'orquidea-438f9ce6cd637eb99c';
-const REGALOS = { '2411': 'regalo 1' };
+const REGALOS = { '2411': 'regalo 2: año viejo y vela' };
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).end();

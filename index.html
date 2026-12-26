@@ -38,8 +38,14 @@ try{if(sessionStorage.getItem('orq-ok')!=='1')document.documentElement.classList
 <style>
 .bloq main,.bloq #nieve{display:none!important}
 .candado{display:none}
-.bloq .candado{display:flex;position:fixed;inset:0;z-index:10;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center;background:linear-gradient(180deg,#fbf9f6 0,#f6f3ef 520px,#efeae5 100%)}
-.candado h1{margin:0 0 8px;font-family:var(--serif);font-style:italic;font-size:clamp(1.8rem,7vw,2.4rem);color:var(--cafe)}
+.bloq .candado,.candado.sale{display:flex;position:fixed;inset:0;z-index:10;flex-direction:column;overflow-y:auto;padding:24px;text-align:center;background:linear-gradient(180deg,#fbf9f6 0,#f6f3ef 520px,#efeae5 100%)}
+.candado.sale{opacity:0;pointer-events:none;transition:opacity 1.3s ease}
+.candado.quema .pin-caja,.candado.quema .testamento{opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.candado .testamento{margin:36px auto 8px;max-width:420px;padding:26px 22px 24px;background:#fbf8f2;border:1px solid var(--niebla);border-radius:6px;box-shadow:0 10px 30px rgba(90,74,65,.12);text-align:center}
+.candado .testamento h3{margin:0 0 6px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.65rem;line-height:1.2;color:var(--cafe)}
+.candado .testamento .intro{margin:0 0 18px;font-size:.9rem;color:#85736a}
+.candado .testamento .lista p{margin:0 0 10px;font-family:var(--serif);font-size:1.15rem;line-height:1.45;color:var(--cafe)}
+.candado .testamento .firma{margin:18px 0 0;font-family:var(--serif);font-style:italic;font-size:1.05rem;color:#85736a}
 .candado p{margin:0 0 24px;color:#85736a}
 .candado input{width:9.5rem;padding:12px 0 12px .6em;text-align:center;font:600 1.8rem var(--sans);letter-spacing:.6em;color:var(--vino);background:#fff;border:1px solid var(--niebla);border-radius:14px;outline:none}
 .candado input:focus{border-color:var(--vino);box-shadow:0 0 0 3px rgba(138,29,67,.15)}
@@ -47,13 +53,153 @@ try{if(sessionStorage.getItem('orq-ok')!=='1')document.documentElement.classList
 .candado.mal input{animation:sacude .35s}
 @keyframes sacude{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style>
+<style>
+/* ===== Introducción al regalo 2: el año viejo ===== */
+/* el año viejo vive en la pantalla del código */
+.ya{position:relative;margin:auto;text-align:center;animation:yaEntra 1.2s ease both}
+@keyframes yaEntra{from{opacity:0}to{opacity:1}}
+.ya h2{font-family:var(--serif);font-style:italic;font-size:clamp(1.9rem,7.6vw,2.4rem);margin:0 0 26px;line-height:1.2}
+.ya-escena{display:block;width:min(100%,340px,calc(44vh * .93));height:auto;margin:0 auto 22px;overflow:visible}
+.ya-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+
+/* colores del monigote (se oscurecen al arder; con fill, que funciona en todos los navegadores) */
+.m-tela{fill:#dcc9ab;stroke:#b79c78;stroke-width:1.5}
+.m-chaq{fill:#a8604a}
+.m-brazo{stroke:#a8604a}
+.m-pant{fill:#5a4a41}
+.m-sombrero{fill:#4a3a32}
+.m-ala{fill:#3a2d27}
+.m-cinta{fill:#8a1d43}
+.m-parche{fill:#e4b78f;stroke:#5a4a41;stroke-width:1.2;stroke-dasharray:3 3}
+.m-letrero{fill:#f6f3ef;stroke:#5a4a41;stroke-width:1.5}
+.m-texto{fill:#5a4a41}
+.m-bigote{fill:#3a2d27}
+.m-zapato{fill:#2f2520}
+.m-tela,.m-chaq,.m-pant,.m-sombrero,.m-ala,.m-cinta,.m-parche,.m-letrero,.m-texto,.m-bigote,.m-zapato{transition:fill 5s ease 2.6s,stroke 5s ease 2.6s}
+.m-brazo{transition:stroke 5s ease 2.6s}
+.arde .m-tela{fill:#3a2e27;stroke:#241b16}
+.arde .m-chaq{fill:#2b211c}
+.arde .m-brazo{stroke:#2b211c}
+.arde .m-pant{fill:#231b17}
+.arde .m-sombrero{fill:#1c1613}
+.arde .m-ala{fill:#16110e}
+.arde .m-cinta{fill:#2a1118}
+.arde .m-parche{fill:#33281f;stroke:#241b16}
+.arde .m-letrero{fill:#3a2f28;stroke:#241b16}
+.arde .m-texto{fill:#1f1814}
+.arde .m-bigote{fill:#16110e}
+.arde .m-zapato{fill:#16110e}
+.lena-a{fill:#6d4f3d}.lena-b{fill:#7a5a44}.lena-c{fill:#5f4535}.lena-fin{fill:#a07c5e}
+.lena-a,.lena-b,.lena-c,.lena-fin{transition:fill 4s ease 3s}
+.arde .lena-a,.arde .lena-b,.arde .lena-c{fill:#241c18}
+.arde .lena-fin{fill:#4a3b33}
+
+/* el monigote se hunde y desaparece entre las llamas */
+.ya-mono{transform-origin:200px 400px;transition:transform 4s ease-in 5.6s,opacity 2.4s ease 8.2s}
+.arde .ya-mono{transform:translateY(92px) scaleY(.55);opacity:0}
+.ya-paja{transition:opacity 3s ease 4.6s}
+.arde .ya-paja{opacity:0}
+.ya-ceniza,.ya-brasas{opacity:0;transition:opacity 3s ease 8s}
+.arde .ya-ceniza,.arde .ya-brasas{opacity:1}
+.brasa{animation:brasa 1.8s ease-in-out infinite alternate}
+@keyframes brasa{0%{opacity:.45}100%{opacity:1}}
+
+/* fuego: cada llama nace, crece, se agita y se apaga */
+.llama{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.arde .llama{animation:llama 1s ease-out both}
+@keyframes llama{0%{opacity:0;transform:scale(.1)}12%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(.3)}}
+.titila{transform-box:fill-box;transform-origin:50% 100%}
+.arde .titila{animation:titila .45s ease-in-out infinite alternate}
+@keyframes titila{0%{transform:scale(.92,1) skewX(-3deg)}100%{transform:scale(1.08,.94) skewX(3deg)}}
+.ya-brillo{opacity:0}
+.arde .ya-brillo{animation:brilla 9.8s ease both}
+@keyframes brilla{0%{opacity:0}22%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.ya-cerilla{opacity:0}
+.arde .ya-cerilla{animation:cae 1.6s ease-in both}
+@keyframes cae{0%{opacity:0;transform:translateY(0)}10%{opacity:1}85%{opacity:1;transform:translateY(350px)}100%{opacity:0;transform:translateY(358px)}}
+.reinicia,.reinicia *{transition:none!important}
+</style>
 </head>
 <body>
-<div class="candado" id="candado" role="dialog" aria-labelledby="t-cand">
-  <h1 id="t-cand">Una orquídea para ti</h1>
-  <p>Escribe el código de 4 dígitos</p>
-  <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Código de 4 dígitos">
-  <div class="err" id="pinerr" role="alert"></div>
+<div class="candado" id="candado" role="dialog" aria-labelledby="ya-t">
+  <canvas class="ya-fx" id="ya-fx" aria-hidden="true"></canvas>
+  <section class="ya" id="ya">
+    <h2 id="ya-t" aria-live="polite">Despidamos el año viejo</h2>
+    <svg class="ya-escena" id="ya-svg" viewBox="0 0 400 430" role="img" aria-label="Un monigote de trapo y aserrín con sombrero y bigote, sentado sobre paja y leña, con un letrero que dice 2026.">
+      <defs>
+        <linearGradient id="yaLlama" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2542a"/><stop offset=".5" stop-color="#f0a04b"/><stop offset="1" stop-color="#ffe9a8"/></linearGradient>
+        <radialGradient id="yaGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f0a04b" stop-opacity=".55"/><stop offset="1" stop-color="#f0a04b" stop-opacity="0"/></radialGradient>
+        <radialGradient id="yaBrasa" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#e2542a"/><stop offset="1" stop-color="#8a1d43" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse class="ya-brillo" cx="200" cy="290" rx="190" ry="170" fill="url(#yaGlow)"/>
+      <ellipse cx="200" cy="414" rx="150" ry="11" fill="#5a4a41" opacity=".16"/>
+      <g id="ya-lena">
+        <rect class="lena-a" x="72" y="384" width="256" height="30" rx="15" transform="rotate(-2 200 399)"/>
+        <circle class="lena-fin" cx="84" cy="397" r="10"/><circle class="lena-fin" cx="316" cy="401" r="10"/>
+        <rect class="lena-b" x="96" y="356" width="208" height="28" rx="14" transform="rotate(3 200 370)"/>
+        <circle class="lena-fin" cx="108" cy="368" r="9"/><circle class="lena-fin" cx="292" cy="374" r="9"/>
+        <rect class="lena-c" x="124" y="334" width="152" height="24" rx="12" transform="rotate(-4 200 346)"/>
+      </g>
+      <g class="ya-ceniza">
+        <ellipse cx="200" cy="396" rx="118" ry="18" fill="#b9afa6"/>
+        <ellipse cx="190" cy="391" rx="86" ry="11" fill="#9d9289"/>
+        <ellipse cx="214" cy="388" rx="52" ry="7" fill="#c9c0b8"/>
+      </g>
+      <g class="ya-mono">
+        <path class="m-brazo" d="M158 234 C132 250 124 290 128 318" fill="none" stroke-width="26" stroke-linecap="round"/>
+        <path class="m-brazo" d="M242 234 C268 250 276 290 272 318" fill="none" stroke-width="26" stroke-linecap="round"/>
+        <circle class="m-tela" cx="128" cy="326" r="13"/><circle class="m-tela" cx="272" cy="326" r="13"/>
+        <rect class="m-pant" x="156" y="322" width="40" height="58" rx="18"/><rect class="m-pant" x="204" y="322" width="40" height="58" rx="18"/>
+        <ellipse class="m-zapato" cx="176" cy="382" rx="24" ry="10"/><ellipse class="m-zapato" cx="224" cy="382" rx="24" ry="10"/>
+        <rect class="m-parche" x="162" y="336" width="22" height="20" rx="2" transform="rotate(-6 173 346)"/>
+        <rect class="m-chaq" x="152" y="212" width="96" height="130" rx="26"/>
+        <rect class="m-parche" x="212" y="300" width="26" height="26" rx="2" transform="rotate(5 225 313)"/>
+        <rect class="m-parche" x="158" y="300" width="20" height="20" rx="2" transform="rotate(-5 168 310)"/>
+        <circle class="m-parche" cx="126" cy="282" r="9"/>
+        <path d="M186 214 L172 248 M214 214 L228 248" stroke="#5a4a41" stroke-width="2" fill="none"/>
+        <rect class="m-letrero" x="164" y="246" width="72" height="52" rx="5"/>
+        <text class="m-texto" x="200" y="281" text-anchor="middle" style="font-family:var(--serif);font-weight:600;font-size:29px">2026</text>
+        <circle class="m-tela" cx="200" cy="170" r="44"/>
+        <path d="M172 150 L180 154 M228 150 L220 154" stroke="#b79c78" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="186" cy="166" r="4.5" fill="#3a2d27"/><circle cx="214" cy="166" r="4.5" fill="#3a2d27"/>
+        <circle cx="176" cy="180" r="7" fill="#e4b78f" opacity=".55"/><circle cx="224" cy="180" r="7" fill="#e4b78f" opacity=".55"/>
+        <path class="m-bigote" d="M166 190 C178 178 196 183 200 190 C204 183 222 178 234 190 C222 199 208 194 200 194 C192 194 178 199 166 190Z"/>
+        <path d="M188 204 C196 209 204 209 212 204 M192 202 l0 5 M200 205 l0 5 M208 202 l0 5" stroke="#5a4a41" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <rect class="m-parche" x="216" y="150" width="16" height="16" rx="2" transform="rotate(10 224 158)"/>
+        <ellipse class="m-ala" cx="200" cy="132" rx="64" ry="11"/>
+        <rect class="m-sombrero" x="164" y="78" width="72" height="56" rx="9"/>
+        <rect class="m-cinta" x="164" y="116" width="72" height="12"/>
+        <rect class="m-parche" x="170" y="88" width="18" height="16" rx="2" transform="rotate(-8 179 96)"/>
+        <path d="M118 322 l-8 10 M126 340 l-4 12 M134 338 l6 10 M282 322 l8 10 M274 340 l4 12 M266 338 l-6 10 M186 216 l-6 8 M214 216 l6 8" stroke="#d9b86a" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g class="ya-paja" id="ya-paja"></g>
+      <g class="ya-brasas" id="ya-brasas"></g>
+      <g id="ya-fuego"></g>
+      <g class="ya-cerilla">
+        <g transform="translate(112 22)">
+          <rect x="-2" y="2" width="4" height="34" rx="2" fill="#c9a255"/>
+          <ellipse cx="0" cy="0" rx="4.5" ry="5.5" fill="#8a1d43"/>
+          <g class="titila"><path d="M0 -4 C-6 -9 -5 -15 0 -22 C5 -15 6 -9 0 -4Z" fill="url(#yaLlama)"/></g>
+        </g>
+      </g>
+    </svg>
+    <div class="pin-caja" id="pin-caja">
+      <p>Escribe el código de 4 dígitos</p>
+      <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Código de 4 dígitos">
+      <div class="err" id="pinerr" role="alert"></div>
+    </div>
+    <article class="testamento" aria-labelledby="t-testamento">
+      <h3 id="t-testamento">Su último testamento</h3>
+      <p class="intro">Como manda la tradición, el año viejo se despide dejando sus cosas.</p>
+      <div class="lista">
+        <p>A las preocupaciones, les deja el fuego, para que se vayan sin volver.</p>
+        <p>A los malos ratos, una fogata y un buen adiós.</p>
+        <p>A los días buenos, un lugar guardado en el 2027.</p>
+        <p>A ti, todo lo bonito que quedó de este año, y las ganas de repetirlo.</p>
+      </div>
+      <p class="firma">Firmado, El Año Viejo, a las doce de la noche.</p>
+    </article>
+  </section>
 </div>
 <script>
 (function(){
@@ -65,9 +211,9 @@ try{if(sessionStorage.getItem('orq-ok')!=='1')document.documentElement.classList
     if(h('orq-'+inp.value)===8245789189645477){
       try{sessionStorage.setItem('orq-ok','1')}catch(e){}
       /* aviso al celular de quien creó la página (vía /api/notify -> ntfy.sh) */
-      try{fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({pin:inp.value})})}catch(e){}
-      document.documentElement.classList.remove('bloq');
-      window.dispatchEvent(new Event('resize'));
+      try{fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({pin:inp.value})}).catch(function(){})}catch(e){}
+      inp.blur();inp.disabled=true;
+      document.dispatchEvent(new Event('desbloqueado'));
     }else{
       err.textContent='Código incorrecto';box.classList.remove('mal');void box.offsetWidth;box.classList.add('mal');inp.value='';
     }
@@ -88,6 +234,122 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
 .hero h1{margin:40px auto 0;max-width:14em;font-family:var(--serif);font-style:italic;font-size:clamp(2rem,8.4vw,2.9rem);line-height:1.18;color:var(--cafe)}
 </style>
 <main>
+
+
+<style>
+/* regalo 2: expectativa. Solo una luz que parpadea y se mueve con el dedo (sin mostrar el regalo) */
+.pronto{position:relative;overflow:hidden;margin:0 calc(50% - 50vw);min-height:92vh;min-height:92svh;padding:calc(56px + env(safe-area-inset-top)) 24px 56px;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,#2a2019 0,#231a16 100%);color:#f6efe7;-webkit-user-select:none;user-select:none}
+.pronto::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at var(--lx,50%) var(--ly,38%),rgba(233,185,143,calc(.07 + .24*var(--i,0))) 0,rgba(233,185,143,calc(.03 + .09*var(--i,0))) 28%,transparent 58%);animation:proAmbiente 3.4s ease-in-out infinite}
+@keyframes proAmbiente{0%,100%{opacity:.85}20%{opacity:.6}45%{opacity:1}70%{opacity:.7}}
+.pronto>*{position:relative;z-index:1}
+.pronto .mota{position:absolute;z-index:0;bottom:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#d2ae72;opacity:0;animation:motaSube var(--t) linear var(--d) infinite}
+@keyframes motaSube{0%{transform:translateY(0);opacity:0}15%{opacity:.55}85%{opacity:.3}100%{transform:translateY(-80vh);opacity:0}}
+.pronto .et{margin:0;font:600 clamp(.68rem,2.8vw,.76rem) var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#d2ae72;pointer-events:none}
+.pronto .abajo{margin-top:auto;pointer-events:none}
+.pronto .luz-m{position:absolute;z-index:2;left:var(--lx,50%);top:var(--ly,38%);width:180px;height:180px;margin:-90px 0 0 -90px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;border-radius:50%;outline:none;-webkit-tap-highlight-color:transparent;opacity:calc(.34 + .66*var(--i,0));transform:scale(calc(.74 + .36*var(--i,0)))}
+.pronto .humo-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.pronto .luz-m:active{cursor:grabbing}
+.pronto .luz-m:focus-visible{box-shadow:0 0 0 2px rgba(210,174,114,.6)}
+.pronto .nucleo{width:150px;height:150px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff6e0 0,#ffd596 12%,rgba(240,160,75,.6) 34%,rgba(233,185,143,.18) 56%,rgba(233,185,143,0) 72%);animation:proTitila 3.4s ease-in-out infinite}
+@keyframes proTitila{0%{opacity:.92;transform:scale(1)}8%{opacity:.7;transform:scale(.95)}16%{opacity:1;transform:scale(1.05)}27%{opacity:.78;transform:scale(.97)}41%{opacity:1;transform:scale(1.07)}55%{opacity:.84;transform:scale(.98)}68%{opacity:1;transform:scale(1.04)}82%{opacity:.76;transform:scale(.96)}100%{opacity:.92;transform:scale(1)}}
+.pronto .pista2{margin:0 0 26px;font:500 .72rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(246,239,231,.55);transition:opacity .8s}
+.pronto.movida .pista2{opacity:0}
+.pronto .aviso{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,6vw,1.8rem);line-height:1.3;color:#f6efe7}
+.pronto .nota{margin:16px 0 0;font-size:.9rem;letter-spacing:.02em;color:rgba(246,239,231,.55)}
+</style>
+  <section class="pronto" id="pronto" aria-label="Regalo dos, próximamente">
+    <i class="mota" style="--x:8%;--s:3px;--t:16s;--d:-0s"></i><i class="mota" style="--x:18%;--s:2px;--t:13s;--d:-4s"></i><i class="mota" style="--x:27%;--s:4px;--t:18s;--d:-8s"></i><i class="mota" style="--x:39%;--s:2px;--t:12s;--d:-2s"></i><i class="mota" style="--x:48%;--s:3px;--t:15s;--d:-10s"></i><i class="mota" style="--x:58%;--s:2px;--t:14s;--d:-6s"></i><i class="mota" style="--x:67%;--s:4px;--t:17s;--d:-1s"></i><i class="mota" style="--x:76%;--s:2px;--t:12s;--d:-9s"></i><i class="mota" style="--x:85%;--s:3px;--t:16s;--d:-5s"></i><i class="mota" style="--x:93%;--s:2px;--t:13s;--d:-12s"></i>
+    <p class="et">Próximamente</p>
+    <canvas class="humo-cv" id="pro-humo" aria-hidden="true"></canvas>
+    <div class="luz-m" id="pro-luz" tabindex="0" role="img" aria-label="Una luz que parpadea. Puedes moverla con el dedo o con las flechas del teclado."><div class="nucleo"></div></div>
+    <div class="abajo">
+      <p class="pista2">Mueve la luz con el dedo</p>
+      <p class="aviso">Este regalo se desbloqueará pronto</p>
+      <p class="nota">Hay luces que valen la espera.</p>
+    </div>
+  </section>
+<script>
+/* la luz del regalo 2: tenue; al tocarla y moverla se enciende y deja humo y chispas, como una vela */
+(function(){
+  var sec=document.getElementById("pronto"),luz=document.getElementById("pro-luz"),cv=document.getElementById("pro-humo");if(!sec||!luz||!cv)return;
+  var c=cv.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var px=null,py=null,dx=0,dy=0,id=null,arrastra=false,I=0,vel=0,W=0,H=0,visible=false,corre=false,humo=[],chispas=[];
+  function medida(){var r=sec.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0)}
+  function actual(){var r=sec.getBoundingClientRect(),l=luz.getBoundingClientRect();return {x:l.left+l.width/2-r.left,y:l.top+l.height/2-r.top}}
+  function pon(x,y){
+    var r=sec.getBoundingClientRect(),nx=Math.max(20,Math.min(r.width-20,x)),ny=Math.max(20,Math.min(r.height-20,y));
+    if(px!==null)vel=vel*.6+Math.hypot(nx-px,ny-py)*.4;
+    px=nx;py=ny;sec.style.setProperty("--lx",px+"px");sec.style.setProperty("--ly",py+"px");sec.classList.add("movida");
+  }
+  function enciende(v){I=v;sec.style.setProperty("--i",I.toFixed(3))}
+  function puff(x,y,f){humo.push({x:x+(Math.random()-.5)*10,y:y-8,vx:(Math.random()-.5)*.3,vy:-(.35+Math.random()*.55),r:6+Math.random()*6,g:.3+Math.random()*.25,v:1,d:.0055+Math.random()*.006,o:Math.random()*6,a:f})}
+  function chispa(x,y){chispas.push({x:x+(Math.random()-.5)*14,y:y+(Math.random()-.5)*14,vx:(Math.random()-.5)*1.5,vy:-(.3+Math.random()*1.1),v:1,d:.018+Math.random()*.02,r:.8+Math.random()*1.5})}
+  function bucle(){
+    corre=false;if(!visible||document.hidden)return;
+    var p=(px===null)?actual():{x:px,y:py};
+    I+=((arrastra?1:0)-I)*(arrastra?.12:.014);if(I<.002)I=0;
+    sec.style.setProperty("--i",I.toFixed(3));
+    vel*=.9;
+    if(!quieto){
+      if(arrastra){if(Math.random()<.7)puff(p.x,p.y,.13+Math.min(vel,12)*.007);if(vel>3&&Math.random()<Math.min(.6,vel/18))chispa(p.x,p.y)}
+      else{if(I>.1&&Math.random()<.18*I)puff(p.x,p.y,.14);if(Math.random()<.014)puff(p.x,p.y,.09)}
+      c.clearRect(0,0,W,H);
+      for(var i=humo.length-1;i>=0;i--){
+        var q=humo[i];q.o+=.03;q.x+=q.vx+Math.sin(q.o)*.28;q.y+=q.vy;q.r+=q.g;q.v-=q.d;
+        if(q.v<=0){humo.splice(i,1);continue}
+        var al=q.a*q.v,gr=c.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r);
+        gr.addColorStop(0,"rgba(222,206,190,"+al.toFixed(3)+")");gr.addColorStop(1,"rgba(222,206,190,0)");
+        c.fillStyle=gr;c.beginPath();c.arc(q.x,q.y,q.r,0,6.283);c.fill();
+      }
+      for(var k=chispas.length-1;k>=0;k--){
+        var z=chispas[k];z.x+=z.vx;z.y+=z.vy;z.vx*=.985;z.v-=z.d;
+        if(z.v<=0){chispas.splice(k,1);continue}
+        c.globalAlpha=z.v;c.fillStyle="#f0c27a";c.beginPath();c.arc(z.x,z.y,z.r,0,6.283);c.fill();c.globalAlpha=1;
+      }
+    }
+    corre=true;requestAnimationFrame(bucle);
+  }
+  function arranca(){if(!corre&&visible&&!document.hidden){corre=true;requestAnimationFrame(bucle)}}
+  luz.addEventListener("pointerdown",function(e){
+    var q=actual(),r=sec.getBoundingClientRect();id=e.pointerId;dx=q.x-(e.clientX-r.left);dy=q.y-(e.clientY-r.top);
+    arrastra=true;if(quieto)enciende(1);arranca();
+    try{luz.setPointerCapture(id)}catch(x){}e.preventDefault();
+  });
+  luz.addEventListener("pointermove",function(e){
+    if(id!==e.pointerId)return;var r=sec.getBoundingClientRect();pon(e.clientX-r.left+dx,e.clientY-r.top+dy);
+  });
+  function suelta(e){
+    if(id!==e.pointerId)return;id=null;arrastra=false;
+    if(quieto){enciende(0);return}
+    var p=(px===null)?actual():{x:px,y:py};for(var i=0;i<6;i++)puff(p.x,p.y,.14); /* hilo de humo al soltar, como vela que se calma */
+  }
+  luz.addEventListener("pointerup",suelta);luz.addEventListener("pointercancel",suelta);
+  luz.addEventListener("keydown",function(e){
+    var m={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(!m)return;
+    e.preventDefault();var q=actual();pon(q.x+m[0],q.y+m[1]);arrastra=true;arranca();
+    clearTimeout(luz._t);luz._t=setTimeout(function(){arrastra=false},700);
+  });
+  addEventListener("resize",function(){medida();if(px!==null)pon(px,py)});
+  medida();
+  if("IntersectionObserver" in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible){medida();arranca()}}).observe(sec);else{visible=true;arranca()}
+  document.addEventListener("visibilitychange",arranca);
+})();
+</script>
+
+
+<style>
+.g1{margin:44px 0 0}
+.g1>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;font-family:var(--serif);font-size:1.3rem;color:#85736a;-webkit-tap-highlight-color:transparent}
+.g1>summary::-webkit-details-marker{display:none}
+.g1>summary:focus-visible{outline:3px solid var(--vino);outline-offset:4px;border-radius:14px}
+.g1 .ojo{width:26px;height:26px;flex:none;color:var(--vino)}
+.g1 .ojo-cerrado,.g1[open] .ojo-abierto,.g1 .t-ocultar{display:none}
+.g1[open] .ojo-cerrado{display:block}
+.g1[open] .t-ver{display:none}
+.g1[open] .t-ocultar{display:inline}
+</style>
+  <details class="g1" id="g1">
+    <summary><svg class="ojo ojo-abierto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ojo ojo-cerrado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 5c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg><span class="t-ver">Ver mi primer regalo</span><span class="t-ocultar">Ocultar mi primer regalo</span></summary>
   <header class="hero">
     <svg class="flor" id="flor" viewBox="105 180 390 405" role="button" tabindex="0" aria-label="Tocar para que la orquídea florezca">
       <g transform="translate(100,165)"><g class="mece" id="orq"></g></g>
@@ -114,24 +376,6 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
   </section>
 
 <style>
-.cta{margin:72px 0 0;text-align:center}
-.cta h2{font-family:var(--serif);font-style:italic;font-size:clamp(1.7rem,7vw,2.1rem);margin:0 0 22px;line-height:1.2}
-.cta p{margin:0 0 26px;color:#85736a}
-.wa{display:inline-flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:50%;background:var(--vino);color:#fff;text-decoration:none;transition:background .25s}
-.wa{position:relative;animation:latido 2.6s ease-in-out infinite}
-.wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--vino);animation:onda 2.6s ease-out infinite;pointer-events:none}
-.wa:hover{background:#9d2250}
-@keyframes latido{0%,55%,100%{transform:scale(1)}20%{transform:scale(1.08)}}
-@keyframes onda{0%,10%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.7);opacity:0}}
-.wa svg{width:34px;height:34px;flex:none}
-</style>
-  <section class="cta" aria-labelledby="t-cta">
-    <h2 id="t-cta">¿Hablamos?</h2>
-    <a class="wa" href="https://wa.me/593962737056" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
-    </a>
-  </section>
-<style>
 .cuidado{margin:56px 0 0}
 .cuidado summary{cursor:pointer;text-align:center;font-family:var(--serif);font-size:1.35rem;padding:10px;color:#85736a}
 .cuidado summary:focus-visible{outline:3px solid var(--vino);outline-offset:4px}
@@ -149,6 +393,7 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
       <li><b>Agua</b><span>Una vez por semana, solo cuando la raíz se vea plateada. Que nunca quede agua estancada en la maceta.</span></li>
       <li><b>Calma</b><span>Cuando caigan las flores, corta la vara sobre el segundo nudo. Si la cuidas, vuelve a florecer.</span></li>
     </ul>
+  </details>
   </details>
 
 </main>
@@ -219,8 +464,6 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
 .js .listo .carta{transition-delay:.8s}
 .js .listo .cta,.js .listo .cuidado{transition-delay:1.6s}
 .sin-transicion main *{transition:none!important}
-.js .wa,.js .wa::after{animation-play-state:paused}
-.js .listo .wa,.js .listo .wa::after{animation-play-state:running}
 .flor{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:24px}
 .flor:focus-visible{outline:2px solid var(--vino)}
 .pista{margin:20px 0 0;font-size:.95rem;color:#85736a;transition:opacity .5s}
@@ -263,6 +506,98 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
   [0,1.2].forEach(function(d){var c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("class","aro");c.setAttribute("cx",300);c.setAttribute("cy",325);c.setAttribute("r",34);c.style.animationDelay=d+"s";flor.appendChild(c)});
   flor.addEventListener('click',listo);
   flor.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();listo()}});
+})();
+</script>
+<script>
+/* Introducción al regalo 2: quema del año viejo */
+(function(){
+  var sec=document.getElementById('ya');if(!sec)return;
+  var host=document.getElementById('candado');
+  var NS='http://www.w3.org/2000/svg',svg=document.getElementById('ya-svg'),
+      tit=document.getElementById('ya-t'),cv=document.getElementById('ya-fx'),c=cv.getContext('2d');
+  var quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,dpr=Math.min(devicePixelRatio||1,2);
+  var ETQ='Un monigote de trapo y aserrín con sombrero y bigote, sentado sobre paja y leña, con un letrero que dice 2026.';
+
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+
+  /* paja del frente (determinista) */
+  var s=5;function r(){s=(s*16807)%2147483647;return (s-1)/2147483646}
+  var paja=document.getElementById('ya-paja'),col=['#d9b86a','#c9a255','#e6c984','#b9923f'];
+  for(var i=0;i<130;i++){
+    var x=66+r()*268,y=372+r()*38,len=16+r()*20,dx=(r()-.5)*22;
+    el('line',{x1:x.toFixed(1),y1:y.toFixed(1),x2:(x+dx).toFixed(1),y2:(y-len).toFixed(1),stroke:col[i%4],'stroke-width':(2+r()*1.2).toFixed(1),'stroke-linecap':'round'},paja);
+  }
+  /* brasas */
+  var br=document.getElementById('ya-brasas');
+  for(var j=0;j<18;j++){
+    var b=el('circle',{cx:(96+r()*208).toFixed(1),cy:(384+r()*20).toFixed(1),r:(3+r()*4).toFixed(1),fill:'url(#yaBrasa)','class':'brasa'},br);
+    b.style.animationDelay=(-r()*1.8).toFixed(2)+'s';b.style.animationDuration=(1.2+r()*1.4).toFixed(2)+'s';
+  }
+  /* llamas: [x, y, escala, nivel]; el fuego sube desde la paja hacia el sombrero */
+  var F=[[90,398,1.25,0],[130,398,1.4,0],[170,398,1.45,0],[210,398,1.45,0],[250,398,1.4,0],[290,398,1.3,0],[322,398,1.1,0],
+         [130,346,1.2,1],[180,346,1.3,1],[230,346,1.3,1],[280,346,1.2,1],
+         [160,290,1.1,2],[200,296,1.2,2],[240,290,1.1,2],
+         [172,226,1,3],[200,236,1.1,3],[228,226,1,3],
+         [182,170,.95,4],[218,170,.95,4],[200,134,1,5]];
+  var fu=document.getElementById('ya-fuego');
+  F.forEach(function(f){
+    var delay=1.5+f[3]*.8+Math.abs(f[0]-112)/300*.5,dur=9.8-delay;
+    var g=el('g',{transform:'translate('+f[0]+' '+f[1]+') scale('+f[2]+')'},fu);
+    var l=el('g',{'class':'llama'},g);l.style.animationDelay=delay.toFixed(2)+'s';l.style.animationDuration=dur.toFixed(2)+'s';
+    var t=el('g',{'class':'titila'},l);t.style.animationDelay=(-r()*.5).toFixed(2)+'s';
+    el('path',{d:'M0 0 C-15 -12 -15 -32 -2 -58 C2 -44 14 -36 15 -20 C16 -8 8 0 0 0Z',fill:'url(#yaLlama)'},t);
+    el('path',{d:'M0 0 C-7 -6 -7 -16 0 -28 C7 -16 7 -6 0 0Z',fill:'#ffe9a8',opacity:'.85'},t);
+  });
+
+  /* chispas y fuegos artificiales */
+  var P=[],activo=false,t0=0,corre=false,tFin=0,tFx=[];
+  function fit(){var q=host.getBoundingClientRect();cv.width=q.width*dpr;cv.height=q.height*dpr;c.setTransform(dpr,0,0,dpr,0,0)}
+  addEventListener('resize',fit);
+  var pal=['#c3a06a','#e4b78f','#8a1d43','#c63f6b','#e8602c','#f0a04b'];
+  function chispa(){
+    var a=svg.getBoundingClientRect(),q=host.getBoundingClientRect(),k=a.width/400;
+    P.push({g:0,x:a.left-q.left+(110+Math.random()*180)*k,y:a.top-q.top+(300+Math.random()*90)*k,vx:(Math.random()-.5)*.9,vy:-(.7+Math.random()*1.5),v:1,d:.007+Math.random()*.01,r:1+Math.random()*1.7,c:pal[(Math.random()*3+3|0)]});
+  }
+  function estalla(){
+    var q=host.getBoundingClientRect(),cx=q.width*(.15+Math.random()*.7),cy=q.height*(.04+Math.random()*.4),cc=pal[Math.random()*pal.length|0];
+    for(var i=0;i<70;i++){var an=Math.random()*6.283,sp=1.2+Math.random()*3.4;
+      P.push({g:.045,x:cx,y:cy,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,v:1,d:.011+Math.random()*.008,r:1.4+Math.random()*1.4,c:Math.random()<.7?cc:pal[Math.random()*pal.length|0]})}
+    arranca();
+  }
+  function bucle(){
+    var q=host.getBoundingClientRect();c.clearRect(0,0,q.width,q.height);
+    var e=(performance.now()-t0)/1000;
+    if(activo&&e>1.8&&e<9.6){var n=e<4?1:3;for(var i=0;i<n;i++)if(Math.random()<.7)chispa()}
+    for(var k=P.length-1;k>=0;k--){
+      var p=P[k];p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.v-=p.d;
+      if(p.v<=0){P.splice(k,1);continue}
+      c.globalAlpha=p.v;c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill();
+    }
+    c.globalAlpha=1;
+    if(activo||P.length)requestAnimationFrame(bucle);else corre=false;
+  }
+  function arranca(){if(!corre){corre=true;requestAnimationFrame(bucle)}}
+
+  function fin(){
+    activo=false;sec.classList.add('fin');
+    tit.textContent='¡Feliz 2027!';
+    svg.setAttribute('aria-label','Del año viejo solo quedan brasas y ceniza.');
+    if(!quieto)[0,500,1100,1800,2600,3500].forEach(function(ms){tFx.push(setTimeout(estalla,ms))});
+    setTimeout(revela,quieto?1500:5200);
+  }
+  function quema(){
+    host.classList.add('quema');host.scrollTo(0,0);fit();
+    sec.classList.add('arde');
+    if(quieto){fin();return}
+    activo=true;t0=performance.now();arranca();tFin=setTimeout(fin,11200);
+  }
+  function revela(){
+    host.classList.add('sale');document.documentElement.classList.remove('bloq');scrollTo(0,0);
+    document.dispatchEvent(new Event('revelar'));
+    setTimeout(function(){host.remove()},1500);
+  }
+  /* al ingresar el código correcto, el año viejo se quema solo */
+  document.addEventListener('desbloqueado',function(){setTimeout(quema,quieto?0:900)});
 })();
 </script>
 </body>
