@@ -116,10 +116,64 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
 .hero h1 .em{font-style:normal;font-size:.6em;vertical-align:.1em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .hero h1{margin:40px auto 0;max-width:14em;font-family:var(--serif);font-style:italic;font-size:clamp(2rem,8.4vw,2.9rem);line-height:1.18;color:var(--cafe)}
 </style>
-<main>
+<main class="v-inicio">
+  <section class="vista inicio" id="inicio" aria-labelledby="t-inicio">
+    <p class="ini-et">Para ti</p>
+    <h1 id="t-inicio">Tus regalos</h1>
+    <p class="ini-sub">Desliza y toca el que quieras abrir</p>
+    <div class="tarjetas" id="tarjetas" role="region" aria-roledescription="carrusel" aria-label="Regalos" tabindex="0">
+      <a class="tarjeta t1" href="#regalo-1" data-v="1" aria-label="Abrir el primer regalo: una orquídea para ti">
+        <div class="prev"><svg viewBox="105 180 390 405" aria-hidden="true"><g transform="translate(100,165)"><g class="mece" id="orq-prev"></g></g></svg></div>
+        <div class="info"><span class="num">Regalo 1</span><span class="tit">Una orquídea para ti</span><span class="abrir">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></div>
+      </a>
+      <a class="tarjeta t2" href="#regalo-2" data-v="2" aria-label="Abrir el segundo regalo">
+        <div class="prev"><div class="brillo" aria-hidden="true"></div></div>
+        <div class="info"><span class="num">Regalo 2</span><span class="tit">Pronto</span><span class="abrir">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></div>
+      </a>
+    </div>
+    <div class="ini-puntos" id="ini-puntos" aria-hidden="true"><i class="act"></i><i></i></div>
+  </section>
 
 
 <style>
+/* ===== vistas: inicio (tarjetas) y cada regalo ===== */
+.vista{display:none}
+.v-inicio #inicio,.v-1 #v1,.v-2 #v2{display:block;animation:vistaEntra .7s ease both}
+@keyframes vistaEntra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.volver{display:inline-flex;align-items:center;gap:6px;margin:calc(14px + env(safe-area-inset-top)) 0 0 -8px;padding:10px 12px;border:0;border-radius:99px;background:none;color:#85736a;font:500 .95rem var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.volver svg{width:18px;height:18px}
+.volver:focus-visible{outline:3px solid var(--vino);outline-offset:2px}
+#v1 .hero{padding-top:8px}
+#v2{position:relative}
+#v2 .volver{position:absolute;z-index:5;top:0;left:calc(50% - 50vw + 14px);margin:calc(10px + env(safe-area-inset-top)) 0 0;color:rgba(246,239,231,.78)}
+#v2 .volver:focus-visible{outline-color:#d2ae72}
+.inicio{text-align:center;padding-top:calc(52px + env(safe-area-inset-top))}
+.ini-et{margin:0;font:600 clamp(.68rem,2.8vw,.76rem) var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
+.inicio h1{margin:8px 0 6px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2.1rem,9vw,2.8rem);line-height:1.1;color:var(--cafe)}
+.ini-sub{margin:0 0 28px;color:#85736a;font-size:.95rem}
+.tarjetas{--w:min(78vw,320px);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 calc(50% - 50vw);padding:6px calc((100vw - var(--w))/2) 22px;scroll-padding:0 calc((100vw - var(--w))/2);outline:none;-webkit-overflow-scrolling:touch}
+.tarjetas::-webkit-scrollbar{display:none}
+.tarjetas:focus-visible{box-shadow:inset 0 0 0 2px rgba(138,29,67,.25)}
+.tarjeta{flex:0 0 var(--w);scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;min-height:min(60svh,440px);border-radius:26px;overflow:hidden;text-decoration:none;text-align:center;box-shadow:0 14px 34px rgba(90,74,65,.16);transition:transform .3s ease,box-shadow .3s ease;-webkit-tap-highlight-color:transparent}
+.tarjeta:active{transform:scale(.985)}
+.tarjeta:focus-visible{outline:3px solid var(--vino);outline-offset:4px}
+.tarjeta .prev{flex:1;display:flex;align-items:center;justify-content:center;padding:26px 18px 6px;position:relative;overflow:hidden}
+.tarjeta .prev svg{display:block;width:88%;max-height:100%;height:auto;overflow:visible}
+.tarjeta .info{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 18px 24px}
+.tarjeta .num{font:600 .7rem var(--sans);letter-spacing:.26em;text-transform:uppercase}
+.tarjeta .tit{font-family:var(--serif);font-style:italic;font-size:1.6rem;line-height:1.15}
+.tarjeta .abrir{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:8px 16px;border-radius:99px;font:500 .9rem var(--sans)}
+.tarjeta .abrir svg{width:16px;height:16px}
+.t1{background:linear-gradient(180deg,#fbf9f6 0,#efeae5 100%);border:1px solid var(--niebla);color:var(--cafe)}
+.t1 .num{color:var(--oro)}
+.t1 .abrir{background:var(--vino);color:#fff}
+.t2{background:radial-gradient(120% 70% at 50% 30%,#3c2d24 0,#2a2019 55%,#231a16 100%);color:#f6efe7}
+.t2 .num{color:#d2ae72}
+.t2 .abrir{border:1px solid rgba(210,174,114,.6);color:#f6efe7}
+.t2 .brillo{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff6e0 0,#ffd596 12%,rgba(240,160,75,.6) 34%,rgba(233,185,143,.18) 56%,rgba(233,185,143,0) 72%);opacity:.8;animation:proTitila 3.4s ease-in-out infinite}
+.ini-puntos{display:flex;justify-content:center;gap:8px}
+.ini-puntos i{width:8px;height:8px;border-radius:99px;background:rgba(90,74,65,.25);transition:width .3s,background .3s}
+.ini-puntos i.act{width:22px;background:var(--vino)}
 /* regalo 2: expectativa. Solo una luz que parpadea y se mueve con el dedo (sin mostrar el regalo) */
 .pronto{position:relative;overflow:hidden;margin:0 calc(50% - 50vw);min-height:92vh;min-height:92svh;padding:calc(56px + env(safe-area-inset-top)) 24px 56px;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,#2a2019 0,#231a16 100%);color:#f6efe7;-webkit-user-select:none;user-select:none}
 .pronto::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at var(--lx,50%) var(--ly,38%),rgba(233,185,143,calc(.07 + .24*var(--i,0))) 0,rgba(233,185,143,calc(.03 + .09*var(--i,0))) 28%,transparent 58%);animation:proAmbiente 3.4s ease-in-out infinite}
@@ -141,6 +195,8 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
 .pronto .cita{margin:0;font-family:var(--sans);font-style:normal;font-size:.85rem;letter-spacing:.04em;color:#d2ae72}
 .pronto .nota{margin:16px 0 0;font-size:.9rem;letter-spacing:.02em;color:rgba(246,239,231,.55)}
 </style>
+  <div class="vista" id="v2">
+  <button class="volver" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Mis regalos</span></button>
   <section class="pronto" id="pronto" aria-label="Regalo dos, pronto">
     <i class="mota" style="--x:8%;--s:3px;--t:16s;--d:-0s"></i><i class="mota" style="--x:18%;--s:2px;--t:13s;--d:-4s"></i><i class="mota" style="--x:27%;--s:4px;--t:18s;--d:-8s"></i><i class="mota" style="--x:39%;--s:2px;--t:12s;--d:-2s"></i><i class="mota" style="--x:48%;--s:3px;--t:15s;--d:-10s"></i><i class="mota" style="--x:58%;--s:2px;--t:14s;--d:-6s"></i><i class="mota" style="--x:67%;--s:4px;--t:17s;--d:-1s"></i><i class="mota" style="--x:76%;--s:2px;--t:12s;--d:-9s"></i><i class="mota" style="--x:85%;--s:3px;--t:16s;--d:-5s"></i><i class="mota" style="--x:93%;--s:2px;--t:13s;--d:-12s"></i>
     <p class="et">Pronto</p>
@@ -153,6 +209,7 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
       <p class="nota">Hay luces que valen la espera.</p>
     </div>
   </section>
+  </div>
 <script>
 /* la luz del regalo 2: tenue; al tocarla y moverla se enciende y deja humo y chispas, como una vela */
 (function(){
@@ -222,19 +279,8 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
 </script>
 
 
-<style>
-.g1{margin:44px 0 0;scroll-margin-top:8px}
-.g1>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;font-family:var(--serif);font-size:1.3rem;color:#85736a;-webkit-tap-highlight-color:transparent}
-.g1>summary::-webkit-details-marker{display:none}
-.g1>summary:focus-visible{outline:3px solid var(--vino);outline-offset:4px;border-radius:14px}
-.g1 .ojo{width:26px;height:26px;flex:none;color:var(--vino)}
-.g1 .ojo-cerrado,.g1[open] .ojo-abierto,.g1 .t-ocultar{display:none}
-.g1[open] .ojo-cerrado{display:block}
-.g1[open] .t-ver{display:none}
-.g1[open] .t-ocultar{display:inline}
-</style>
-  <details class="g1" id="g1">
-    <summary><svg class="ojo ojo-abierto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ojo ojo-cerrado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 5c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg><span class="t-ver">Ver mi primer regalo</span><span class="t-ocultar">Ocultar mi primer regalo</span></summary>
+  <div class="vista" id="v1">
+  <button class="volver" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Mis regalos</span></button>
   <header class="hero">
     <svg class="flor" id="flor" viewBox="105 180 390 405" role="button" tabindex="0" aria-label="Tocar para que la orquídea florezca">
       <g transform="translate(100,165)"><g class="mece" id="orq"></g></g>
@@ -279,7 +325,7 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
       <li><b>Calma</b><span>Cuando caigan las flores, corta la vara sobre el segundo nudo. Si la cuidas, vuelve a florecer.</span></li>
     </ul>
   </details>
-  </details>
+  </div>
 
 </main>
 
@@ -323,6 +369,7 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
   h+='<path d="M186 300 C178 316 170 326 160 330 M214 300 C222 316 230 326 240 330" stroke="#8a1d43" stroke-width="3" fill="none" stroke-linecap="round"/>';
   h+='<ellipse cx="200" cy="226" rx="10" ry="12" fill="#e4b78f"/><circle cx="200" cy="222" r="5" fill="#fff3e2"/>';
   document.getElementById('orq').innerHTML=h;
+  var pv=document.getElementById('orq-prev');if(pv)pv.innerHTML=h.replace(/id="(\w+)"/g,'id="p$1"').replace(/url\(#(\w+)\)/g,'url(#p$1)');
 
   /* nieve dorada suave */
   var cv=document.getElementById('nieve'),c=cv.getContext('2d'),W,H,fl=[];
@@ -394,17 +441,6 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
 })();
 </script>
 <script>
-/* al abrir "Ver mi primer regalo", la pantalla baja hasta el inicio del regalo */
-(function(){
-  var g=document.getElementById("g1");if(!g)return;
-  var quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  g.addEventListener("toggle",function(){
-    if(!g.open)return;
-    setTimeout(function(){g.scrollIntoView({behavior:quieto?"auto":"smooth",block:"start"})},60);
-  });
-})();
-</script>
-<script>
 /* transición: al ingresar el código, estallan motas doradas, el título brilla y un círculo de luz revela la página */
 (function(){
   var host=document.getElementById("candado"),fx=document.getElementById("bienv-fx"),anillo=document.getElementById("bienv-anillo");if(!host||!fx||!anillo)return;
@@ -447,6 +483,36 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
     var q=document.getElementById("pin").getBoundingClientRect(),ox=q.left+q.width/2,oy=q.top+q.height/2;
     host.classList.add("abre");estalla(ox,oy);
     setTimeout(function(){revela(ox,oy)},850);
+  });
+})();
+</script>
+<script>
+/* navegación: inicio (carrusel de tarjetas) <-> cada regalo. El botón "atrás" del celular también regresa */
+(function(){
+  var main=document.querySelector("main"),pista=document.getElementById("tarjetas"),puntos=[].slice.call(document.querySelectorAll("#ini-puntos i")),tarjetas=[].slice.call(pista.querySelectorAll(".tarjeta"));
+  var quieto=matchMedia("(prefers-reduced-motion:reduce)").matches,ultima=null;
+  function vista(v){
+    main.classList.remove("v-inicio","v-1","v-2");main.classList.add(v?"v-"+v:"v-inicio");scrollTo(0,0);
+    var f=v?document.querySelector("#v"+v+" .volver"):ultima;if(f)try{f.focus({preventScroll:true})}catch(e){}
+  }
+  try{history.replaceState({v:0},"")}catch(e){}
+  tarjetas.forEach(function(t){
+    t.addEventListener("click",function(e){e.preventDefault();ultima=t;var v=+t.getAttribute("data-v");vista(v);try{history.pushState({v:v},"")}catch(x){}});
+  });
+  [].forEach.call(document.querySelectorAll(".volver"),function(b){
+    b.addEventListener("click",function(){if(history.state&&history.state.v){history.back()}else vista(0)});
+  });
+  addEventListener("popstate",function(e){vista(e.state&&e.state.v?e.state.v:0)});
+  /* puntos del carrusel de tarjetas */
+  function marca(){
+    if(tarjetas.length<2||!tarjetas[0].offsetWidth)return;
+    var paso=tarjetas[1].offsetLeft-tarjetas[0].offsetLeft,k=Math.max(0,Math.min(tarjetas.length-1,Math.round(pista.scrollLeft/paso)));
+    puntos.forEach(function(p,j){p.classList.toggle("act",j===k)});
+  }
+  pista.addEventListener("scroll",function(){cancelAnimationFrame(pista._r);pista._r=requestAnimationFrame(marca)},{passive:true});
+  pista.addEventListener("keydown",function(e){
+    if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();
+    var paso=tarjetas[1].offsetLeft-tarjetas[0].offsetLeft;pista.scrollBy({left:(e.key==="ArrowRight"?1:-1)*paso,behavior:quieto?"auto":"smooth"});
   });
 })();
 </script>
