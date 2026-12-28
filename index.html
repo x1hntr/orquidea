@@ -124,11 +124,11 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
     <div class="tarjetas" id="tarjetas" role="region" aria-roledescription="carrusel" aria-label="Regalos" tabindex="0">
       <a class="tarjeta t1" href="#regalo-1" data-v="1" aria-label="Abrir el primer regalo: una orquídea para ti">
         <div class="prev"><svg viewBox="105 180 390 405" aria-hidden="true"><g transform="translate(100,165)"><g class="mece" id="orq-prev"></g></g></svg></div>
-        <div class="info"><span class="num">Regalo 1</span><span class="tit">Una orquídea para ti</span><span class="abrir">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></div>
+        <div class="info"><span class="tit">Una orquídea para ti</span><span class="abrir">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></div>
       </a>
       <a class="tarjeta t2" href="#regalo-2" data-v="2" aria-label="Abrir el segundo regalo">
         <div class="prev"><div class="brillo" aria-hidden="true"></div></div>
-        <div class="info"><span class="num">Regalo 2</span><span class="tit">Pronto</span><span class="abrir">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></div>
+        <div class="info"><span class="tit">Pronto</span><span class="abrir">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></div>
       </a>
     </div>
     <div class="ini-puntos" id="ini-puntos" aria-hidden="true"><i class="act"></i><i></i></div>
@@ -160,15 +160,12 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 max(20p
 .tarjeta .prev{flex:1;display:flex;align-items:center;justify-content:center;padding:26px 18px 6px;position:relative;overflow:hidden}
 .tarjeta .prev svg{display:block;width:88%;max-height:100%;height:auto;overflow:visible}
 .tarjeta .info{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 18px 24px}
-.tarjeta .num{font:600 .7rem var(--sans);letter-spacing:.26em;text-transform:uppercase}
 .tarjeta .tit{font-family:var(--serif);font-style:italic;font-size:1.6rem;line-height:1.15}
 .tarjeta .abrir{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:8px 16px;border-radius:99px;font:500 .9rem var(--sans)}
 .tarjeta .abrir svg{width:16px;height:16px}
 .t1{background:linear-gradient(180deg,#fbf9f6 0,#efeae5 100%);border:1px solid var(--niebla);color:var(--cafe)}
-.t1 .num{color:var(--oro)}
 .t1 .abrir{background:var(--vino);color:#fff}
 .t2{background:radial-gradient(120% 70% at 50% 30%,#3c2d24 0,#2a2019 55%,#231a16 100%);color:#f6efe7}
-.t2 .num{color:#d2ae72}
 .t2 .abrir{border:1px solid rgba(210,174,114,.6);color:#f6efe7}
 .t2 .brillo{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff6e0 0,#ffd596 12%,rgba(240,160,75,.6) 34%,rgba(233,185,143,.18) 56%,rgba(233,185,143,0) 72%);opacity:.8;animation:proTitila 3.4s ease-in-out infinite}
 .ini-puntos{display:flex;justify-content:center;gap:8px}
